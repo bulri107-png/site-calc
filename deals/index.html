@@ -4,25 +4,16 @@
   <meta charset="utf-8">
 
   <!-- ═══════════════════════════════════════════════════════════════════════
-       ★★★ 쿠팡 파트너스 링크 교체 위치 (여기만 수정하면 됩니다) ★★★
-       partners.coupang.com 에서 발급받은 "link.coupang.com/..." 링크를
-       아래 따옴표 안에 그대로 붙여넣고 저장 → git push 하면 해당 상품의
-       버튼이 자동으로 활성화되어 "쿠팡에서 확인하기" 링크로 바뀝니다.
-       · 빈 문자열("")이면 버튼은 "파트너스 링크 연결 대기 중" 비활성 상태로 유지됩니다.
-       · link.coupang.com 파트너스 링크가 아닌 주소(일반 쿠팡 URL 등)는
-         수익이 집계되지 않으므로 버튼이 활성화되지 않습니다.
+       ★★★ 쿠팡 파트너스 링크 교체 위치 ★★★
+       각 상품 카드 맨 아래 "링크 ① / 링크 ② / 링크 ③" 주석이 붙은
+       상품 버튼(a 태그)의 주소가 파트너스 링크입니다. partners.coupang.com
+       에서 새로 발급받은 link.coupang.com 주소를 그대로 붙여넣고 git push
+       하면 끝입니다. (일반 쿠팡 URL을 넣으면 수익이 집계되지 않습니다.)
        ═══════════════════════════════════════════════════════════════════════ -->
-  <script>
-    window.DEAL_LINKS = {
-      deal1: "",  // 1) 더단백 드링크 초코 250ml × 36개
-      deal2: "",  // 2) 자일리톨스톤 레몬 70g×2 + 페퍼민트부스터 70g×2 세트 (스티커 4종 포함)
-      deal3: ""   // 3) 부샤드 벨기에 카라멜&씨솔트 밀크초콜릿 132g × 3개
-    };
-  </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>오늘의 간식·단백질 3선 (2026.12.31)</title>
-  <meta name="description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 간식·단백질 3선 정리. 이 게시물은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+  <meta name="description" content="2026-12-31 12:32 KST 확인 · 가격·쿠폰 조건 변동 가능. 간식·단백질 3선 정리. 이 게시물은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
@@ -33,13 +24,13 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://bulri107-png.github.io/site-calc/deals/">
   <meta property="og:title" content="오늘의 간식·단백질 3선 (2026.12.31)">
-  <meta property="og:description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음">
+  <meta property="og:description" content="2026-12-31 12:32 KST 확인 · 가격·쿠폰 조건 변동 가능">
   <meta property="og:image" content="https://bulri107-png.github.io/site-calc/deals/deal_card_2026-12-31.png">
   <meta property="og:image:width" content="1080">
   <meta property="og:image:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="오늘의 간식·단백질 3선 (2026.12.31)">
-  <meta name="twitter:description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음">
+  <meta name="twitter:description" content="2026-12-31 12:32 KST 확인 · 가격·쿠폰 조건 변동 가능">
   <meta name="twitter:image" content="https://bulri107-png.github.io/site-calc/deals/deal_card_2026-12-31.png">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5b942'/%3E%3Crect x='14' y='12' width='36' height='12' rx='3' fill='%231b1200'/%3E%3Cg fill='%231b1200'%3E%3Crect x='14' y='30' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='30' width='9' height='9' rx='2'/%3E%3Crect x='41' y='30' width='9' height='9' rx='2'/%3E%3Crect x='14' y='43' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='43' width='9' height='9' rx='2'/%3E%3Crect x='41' y='43' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
@@ -200,6 +191,7 @@
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
+    .deal-price.is-check { font-size: 1.35rem; }
 
     .deal-specs { margin: 12px 0 0; display: grid; gap: 7px; }
     .deal-specs > div {
@@ -222,6 +214,7 @@
       line-height: 1.5;
       color: var(--text-2);
     }
+    .deal-note + .deal-note { margin-top: 6px; }
 
     .deal-btn {
       display: flex;
@@ -238,12 +231,6 @@
       letter-spacing: -0.01em;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
-    }
-    .deal-btn[disabled] {
-      background: var(--surface-2);
-      border: 1.5px dashed var(--line-strong);
-      color: var(--muted);
-      cursor: not-allowed;
     }
     .deal-btn-live {
       background: var(--accent);
@@ -301,12 +288,12 @@
     <section class="hero">
       <p class="hero-kicker">2026.12.31 (목) · 쿠팡 간식·단백질 3선</p>
       <h1>오늘의 간식·단백질 3선 (2026.12.31)</h1>
-      <p class="hero-stamp">2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음</p>
+      <p class="hero-stamp">2026-12-31 12:32 KST 확인 · 가격·쿠폰 조건 변동 가능</p>
     </section>
 
     <figure class="card-shot">
       <img src="./deal_card_2026-12-31.png" width="1080" height="1080" decoding="async"
-           alt="오늘의 간식·단백질 3선 카드 이미지 (2026.12.31) — 1. 더단백 드링크 초코 250ml × 36개 46,710원, 2. 자일리톨스톤 레몬·페퍼민트 세트 29,900원, 3. 부샤드 벨기에 카라멜&씨솔트 밀크초콜릿 132g × 3개 22,300원, 일반판매가 기준">
+           alt="오늘의 간식·단백질 3선 카드 이미지 (2026.12.31) — 1. 더단백 드링크 초코 250ml × 18개, 2. 자일리톨스톤 4가지 맛 70g × 4개 28,900원, 3. 부샤드 카라멜&씨솔트 초콜릿 132g × 1개 9,460원">
       <figcaption>공유용 카드 이미지 — 길게 눌러 저장할 수 있어요</figcaption>
     </figure>
 
@@ -317,22 +304,23 @@
         <div class="deal-top">
           <span class="deal-no" aria-hidden="true">01</span>
           <div>
-            <p class="deal-tag">단백질 음료 · 로켓배송</p>
-            <h2 class="deal-name">더단백 드링크 초코 250ml × 36개</h2>
+            <p class="deal-tag">단백질 음료 · 구매 1위</p>
+            <h2 class="deal-name">더단백 드링크 초코, 250ml, 18개</h2>
           </div>
         </div>
         <div class="deal-price-row">
           <span class="price-label">일반판매가</span>
-          <strong class="deal-price">46,710원</strong>
+          <strong class="deal-price is-check">링크에서 확인</strong>
         </div>
         <dl class="deal-specs">
-          <div><dt>정가·할인</dt><dd>정가 69,600원 대비 32% 할인</dd></div>
-          <div><dt>단위가</dt><dd>10ml당 52원</dd></div>
-          <div><dt>배송</dt><dd>로켓배송 무료배송</dd></div>
-          <div><dt>리뷰·구매</dt><dd>리뷰 54,883개 / 최근 한 달 8,000명+ 구매</dd></div>
+          <div><dt>판매 순위</dt><dd>프로틴드링크 RTD 구매 1위</dd></div>
+          <div><dt>구매·리뷰</dt><dd>최근 한 달 2만명+ 구매 · 리뷰 54,883개</dd></div>
         </dl>
-        <p class="deal-note">※ 와우 신규 가입 쿠폰 조건 해당 시 21,710원 (계정별 상이)</p>
-        <button type="button" class="deal-btn" data-deal-btn="deal1" disabled>파트너스 링크 연결 대기 중</button>
+        <p class="deal-note">※ 와우 신규 가입 쿠폰 조건 해당 시 0원 (계정별 조건 상이) — 화면에 ‘0원 와우 혜택받기’ 표시</p>
+        <!-- 링크 ① : 더단백 드링크 초코, 250ml, 18개 -->
+        <a class="deal-btn deal-btn-live" data-deal-link="deal1"
+           href="https://link.coupang.com/a/jVa4lOLbTE"
+           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기</a>
       </li>
 
       <!-- 2 -->
@@ -341,21 +329,23 @@
           <span class="deal-no" aria-hidden="true">02</span>
           <div>
             <p class="deal-tag">자일리톨 캔디 · 판매자로켓</p>
-            <h2 class="deal-name">자일리톨스톤 레몬 70g×2 + 페퍼민트부스터 70g×2 세트 (스티커 4종 포함)</h2>
+            <h2 class="deal-name">자일리톨스톤 4가지 맛(딸기+레몬+청포도+페퍼민트), 70g × 4개</h2>
           </div>
         </div>
         <div class="deal-price-row">
-          <span class="price-label">판매가</span>
-          <strong class="deal-price">29,900원</strong>
+          <span class="price-label">일반판매가</span>
+          <strong class="deal-price">28,900원</strong>
         </div>
         <dl class="deal-specs">
-          <div><dt>정가·할인</dt><dd>정가 40,000원 대비 25% 할인</dd></div>
-          <div><dt>구성·단위가</dt><dd>총 280g · 10g당 1,068원</dd></div>
+          <div><dt>구성·단위가</dt><dd>총 280g(70g × 4개) · 10g당 1,032원</dd></div>
           <div><dt>배송</dt><dd>판매자로켓 무료배송</dd></div>
-          <div><dt>리뷰</dt><dd>리뷰 118개</dd></div>
+          <div><dt>리뷰</dt><dd>리뷰 169개</dd></div>
         </dl>
-        <p class="deal-note">※ 500원 소식받기 쿠폰 별도</p>
-        <button type="button" class="deal-btn" data-deal-btn="deal2" disabled>파트너스 링크 연결 대기 중</button>
+        <p class="deal-note">※ 와우 신규 가입 쿠폰 적용 시 3,900원 (계정별 조건 상이)</p>
+        <!-- 링크 ② : 자일리톨스톤 4가지 맛(딸기+레몬+청포도+페퍼민트), 70g × 4개 -->
+        <a class="deal-btn deal-btn-live" data-deal-link="deal2"
+           href="https://link.coupang.com/a/jVa14A9RbF"
+           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기</a>
       </li>
 
       <!-- 3 -->
@@ -364,20 +354,24 @@
           <span class="deal-no" aria-hidden="true">03</span>
           <div>
             <p class="deal-tag">초콜릿 · 무료배송</p>
-            <h2 class="deal-name">부샤드 벨기에 카라멜&amp;씨솔트 밀크초콜릿 132g × 3개</h2>
+            <h2 class="deal-name">부샤드 벨기에 카라멜&amp;씨솔트 밀크초콜릿, 132g, 1개</h2>
           </div>
         </div>
         <div class="deal-price-row">
           <span class="price-label">일반판매가</span>
-          <strong class="deal-price">22,300원</strong>
+          <strong class="deal-price">9,460원</strong>
         </div>
         <dl class="deal-specs">
-          <div><dt>단위가</dt><dd>10g당 563원</dd></div>
-          <div><dt>배송</dt><dd>무료배송(롯데택배)</dd></div>
+          <div><dt>단위가</dt><dd>10g당 717원</dd></div>
+          <div><dt>배송</dt><dd>무료배송 (CJ 대한통운 · 올리브유가 판매)</dd></div>
           <div><dt>리뷰</dt><dd>리뷰 3,747개</dd></div>
         </dl>
-        <p class="deal-note">※ 와우 신규 가입 쿠폰 조건 해당 시 0원 (신규 가입 대상·계정별 조건 상이)</p>
-        <button type="button" class="deal-btn" data-deal-btn="deal3" disabled>파트너스 링크 연결 대기 중</button>
+        <p class="deal-note">※ 와우 신규 가입 쿠폰 적용 시 0원 (신규 가입 대상·계정별 조건 상이)</p>
+        <p class="deal-note">참고 · 같은 페이지 내 132g×3개 옵션 22,300원</p>
+        <!-- 링크 ③ : 부샤드 벨기에 카라멜&씨솔트 밀크초콜릿, 132g, 1개 -->
+        <a class="deal-btn deal-btn-live" data-deal-link="deal3"
+           href="https://link.coupang.com/a/jVa0lPShu8"
+           target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 확인하기</a>
       </li>
 
     </ol>
@@ -385,9 +379,10 @@
     <section class="notice" aria-label="확인해 주세요">
       <h2>확인해 주세요</h2>
       <ul>
-        <li>가격·할인율·리뷰 수·배송 조건은 2026-12-31 12:28 KST 쿠팡 앱에서 직접 확인한 값이며, 이후 변동될 수 있습니다.</li>
+        <li>가격·할인율·리뷰 수·배송 조건은 2026-12-31 12:32 KST 확인 기준이며, 이후 변동될 수 있습니다.</li>
+        <li>1번 상품(더단백 드링크 초코 250ml × 18개)은 확인 화면에서 일반판매가가 잘려 표시되지 않아, 가격은 링크의 쿠팡 상품 페이지에서 확인할 수 있습니다.</li>
         <li>와우 신규 가입 쿠폰가·소식받기 쿠폰은 모든 구매자에게 동일하게 적용되는 가격이 아니며, 신규 가입 여부·계정 상태·프로모션 기간에 따라 달라집니다.</li>
-        <li>표시된 가격은 일반판매가 기준이고, 실제 결제 금액은 쿠폰 적용 여부에 따라 달라질 수 있습니다.</li>
+        <li>가격과 쿠폰 조건은 확인 시점 기준이고, 계정·시점에 따라 변동될 수 있습니다.</li>
       </ul>
     </section>
 
@@ -400,33 +395,6 @@
   </footer>
 
   <script>
-    /* 파트너스 링크 활성화: head 상단 window.DEAL_LINKS 에 link.coupang.com 링크가
-       들어오면 해당 상품 버튼(비활성)을 실제 링크(<a>)로 교체합니다. */
-    (function () {
-      var LINKS = window.DEAL_LINKS || {};
-      var LIVE_LABEL = '쿠팡에서 확인하기';
-      var PARTNER_RE = /^https:\/\/link\.coupang\.com\//;
-
-      Object.keys(LINKS).forEach(function (key) {
-        var url = String(LINKS[key] || '').trim();
-        if (!url) return;
-        var btn = document.querySelector('[data-deal-btn="' + key + '"]');
-        if (!PARTNER_RE.test(url)) {
-          console.warn('[deals] ' + key + ': link.coupang.com 파트너스 링크가 아니어서 버튼을 활성화하지 않았습니다.');
-          return;
-        }
-        if (!btn) return;
-        var a = document.createElement('a');
-        a.className = 'deal-btn deal-btn-live';
-        a.href = url;
-        a.target = '_blank';
-        a.rel = 'sponsored nofollow noopener noreferrer';
-        a.setAttribute('data-deal-btn', key);
-        a.textContent = LIVE_LABEL;
-        btn.replaceWith(a);
-      });
-    })();
-
     /* 테마 토글 (메인 계산기와 동일 키 site-calc-theme-v1) */
     (function () {
       var btn = document.getElementById('themeToggle');
