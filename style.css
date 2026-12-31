@@ -731,6 +731,9 @@ a { color: inherit; }
   line-height: 1.6;
 }
 .footer-small { font-size: 0.72rem; opacity: .85; }
+.footer-link { margin-top: 4px; font-size: 0.78rem; }
+.footer-link a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.footer-link a:hover { text-decoration: underline; }
 
 /* ============ 하단 탭 바 ============ */
 .tabbar {

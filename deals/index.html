@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       ★★★ 쿠팡 파트너스 링크 교체 위치 (여기만 수정하면 됩니다) ★★★
+       partners.coupang.com 에서 발급받은 "link.coupang.com/..." 링크를
+       아래 따옴표 안에 그대로 붙여넣고 저장 → git push 하면 해당 상품의
+       버튼이 자동으로 활성화되어 "쿠팡에서 확인하기" 링크로 바뀝니다.
+       · 빈 문자열("")이면 버튼은 "파트너스 링크 연결 대기 중" 비활성 상태로 유지됩니다.
+       · link.coupang.com 파트너스 링크가 아닌 주소(일반 쿠팡 URL 등)는
+         수익이 집계되지 않으므로 버튼이 활성화되지 않습니다.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <script>
+    window.DEAL_LINKS = {
+      deal1: "",  // 1) 더단백 드링크 초코 250ml × 36개
+      deal2: "",  // 2) 자일리톨스톤 레몬 70g×2 + 페퍼민트부스터 70g×2 세트 (스티커 4종 포함)
+      deal3: ""   // 3) 부샤드 벨기에 카라멜&씨솔트 밀크초콜릿 132g × 3개
+    };
+  </script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오늘의 간식·단백질 3선 (2026.12.31)</title>
+  <meta name="description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 간식·단백질 3선 정리. 이 게시물은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://bulri107-png.github.io/site-calc/deals/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="건설 실무 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://bulri107-png.github.io/site-calc/deals/">
+  <meta property="og:title" content="오늘의 간식·단백질 3선 (2026.12.31)">
+  <meta property="og:description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음">
+  <meta property="og:image" content="https://bulri107-png.github.io/site-calc/deals/deal_card_2026-12-31.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="오늘의 간식·단백질 3선 (2026.12.31)">
+  <meta name="twitter:description" content="2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음">
+  <meta name="twitter:image" content="https://bulri107-png.github.io/site-calc/deals/deal_card_2026-12-31.png">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5b942'/%3E%3Crect x='14' y='12' width='36' height='12' rx='3' fill='%231b1200'/%3E%3Cg fill='%231b1200'%3E%3Crect x='14' y='30' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='30' width='9' height='9' rx='2'/%3E%3Crect x='41' y='30' width='9' height='9' rx='2'/%3E%3Crect x='14' y='43' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='43' width='9' height='9' rx='2'/%3E%3Crect x='41' y='43' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+
+  <script>
+    /* 메인 계산기 사이트와 같은 테마 설정을 공유 */
+    (function () {
+      try {
+        var t = localStorage.getItem('site-calc-theme-v1');
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    /* ============ /deals/ 전용 스타일 ============ */
+    :root,
+    html[data-theme="light"] {
+      --deal-teal: #0e7f6f;
+      --deal-teal-soft: rgba(14, 127, 111, .10);
+      --deal-teal-border: rgba(14, 127, 111, .32);
+    }
+    html[data-theme="dark"] {
+      --deal-teal: #2dd4bf;
+      --deal-teal-soft: rgba(45, 212, 191, .12);
+      --deal-teal-border: rgba(45, 212, 191, .34);
+    }
+
+    /* 상단 필수 대가성 문구 */
+    .disclosure {
+      margin: 0;
+      padding: 12px 16px;
+      background: #fff4dc;
+      color: #5a3a00;
+      border-bottom: 1px solid rgba(217, 119, 6, .40);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    html[data-theme="dark"] .disclosure {
+      background: #2a2110;
+      color: #ffe2a8;
+      border-bottom-color: rgba(245, 185, 66, .38);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 4px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .wrap { padding-top: 4px; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+
+    .hero { padding: 18px 2px 10px; }
+    .hero-kicker {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--deal-teal);
+      background: var(--deal-teal-soft);
+      border: 1px solid var(--deal-teal-border);
+    }
+    .hero h1 {
+      margin-top: 10px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+    }
+    .hero-stamp {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .card-shot { margin: 14px 0 18px; }
+    .card-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow);
+      background: #ffffff;
+    }
+    .card-shot figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .deal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+
+    .deal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .deal-top { display: flex; align-items: flex-start; gap: 12px; }
+    .deal-no {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--deal-teal-soft);
+      border: 1px solid var(--deal-teal-border);
+      color: var(--deal-teal);
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .deal-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--deal-teal);
+      letter-spacing: -0.01em;
+    }
+    .deal-name {
+      margin-top: 2px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    .deal-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .price-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .deal-price {
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .deal-specs { margin: 12px 0 0; display: grid; gap: 7px; }
+    .deal-specs > div {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 10px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .deal-specs dt { color: var(--muted); font-weight: 700; }
+    .deal-specs dd { color: var(--text-2); font-weight: 600; }
+
+    .deal-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px dashed var(--line-strong);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-2);
+    }
+
+    .deal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .deal-btn[disabled] {
+      background: var(--surface-2);
+      border: 1.5px dashed var(--line-strong);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+    .deal-btn-live {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, .28);
+      transition: filter .15s, transform .1s;
+    }
+    .deal-btn-live:hover { filter: brightness(1.05); }
+    .deal-btn-live:active { transform: scale(0.98); }
+
+    .notice {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: var(--text-2);
+    }
+    .notice h2 {
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .notice ul { list-style: disc; padding-left: 18px; display: grid; gap: 4px; }
+
+    .footer { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+    .footer-disclosure {
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-2);
+    }
+    .footer a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- 공정위 필수 대가성 문구: 게시물 첫 부분, 생략 없이 -->
+  <div class="disclosure" role="note">이 게시물은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../">← 건설 실무 계산기</a>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="라이트 모드로 전환">☀️</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section class="hero">
+      <p class="hero-kicker">2026.12.31 (목) · 쿠팡 간식·단백질 3선</p>
+      <h1>오늘의 간식·단백질 3선 (2026.12.31)</h1>
+      <p class="hero-stamp">2026-12-31 12:28 KST 쿠팡 앱 직접 확인 · 일반판매가 기준 · 가격은 변동될 수 있음</p>
+    </section>
+
+    <figure class="card-shot">
+      <img src="./deal_card_2026-12-31.png" width="1080" height="1080" decoding="async"
+           alt="오늘의 간식·단백질 3선 카드 이미지 (2026.12.31) — 1. 더단백 드링크 초코 250ml × 36개 46,710원, 2. 자일리톨스톤 레몬·페퍼민트 세트 29,900원, 3. 부샤드 벨기에 카라멜&씨솔트 밀크초콜릿 132g × 3개 22,300원, 일반판매가 기준">
+      <figcaption>공유용 카드 이미지 — 길게 눌러 저장할 수 있어요</figcaption>
+    </figure>
+
+    <ol class="deal-list">
+
+      <!-- 1 -->
+      <li class="deal" id="deal-1">
+        <div class="deal-top">
+          <span class="deal-no" aria-hidden="true">01</span>
+          <div>
+            <p class="deal-tag">단백질 음료 · 로켓배송</p>
+            <h2 class="deal-name">더단백 드링크 초코 250ml × 36개</h2>
+          </div>
+        </div>
+        <div class="deal-price-row">
+          <span class="price-label">일반판매가</span>
+          <strong class="deal-price">46,710원</strong>
+        </div>
+        <dl class="deal-specs">
+          <div><dt>정가·할인</dt><dd>정가 69,600원 대비 32% 할인</dd></div>
+          <div><dt>단위가</dt><dd>10ml당 52원</dd></div>
+          <div><dt>배송</dt><dd>로켓배송 무료배송</dd></div>
+          <div><dt>리뷰·구매</dt><dd>리뷰 54,883개 / 최근 한 달 8,000명+ 구매</dd></div>
+        </dl>
+        <p class="deal-note">※ 와우 신규 가입 쿠폰 조건 해당 시 21,710원 (계정별 상이)</p>
+        <button type="button" class="deal-btn" data-deal-btn="deal1" disabled>파트너스 링크 연결 대기 중</button>
+      </li>
+
+      <!-- 2 -->
+      <li class="deal" id="deal-2">
+        <div class="deal-top">
+          <span class="deal-no" aria-hidden="true">02</span>
+          <div>
+            <p class="deal-tag">자일리톨 캔디 · 판매자로켓</p>
+            <h2 class="deal-name">자일리톨스톤 레몬 70g×2 + 페퍼민트부스터 70g×2 세트 (스티커 4종 포함)</h2>
+          </div>
+        </div>
+        <div class="deal-price-row">
+          <span class="price-label">판매가</span>
+          <strong class="deal-price">29,900원</strong>
+        </div>
+        <dl class="deal-specs">
+          <div><dt>정가·할인</dt><dd>정가 40,000원 대비 25% 할인</dd></div>
+          <div><dt>구성·단위가</dt><dd>총 280g · 10g당 1,068원</dd></div>
+          <div><dt>배송</dt><dd>판매자로켓 무료배송</dd></div>
+          <div><dt>리뷰</dt><dd>리뷰 118개</dd></div>
+        </dl>
+        <p class="deal-note">※ 500원 소식받기 쿠폰 별도</p>
+        <button type="button" class="deal-btn" data-deal-btn="deal2" disabled>파트너스 링크 연결 대기 중</button>
+      </li>
+
+      <!-- 3 -->
+      <li class="deal" id="deal-3">
+        <div class="deal-top">
+          <span class="deal-no" aria-hidden="true">03</span>
+          <div>
+            <p class="deal-tag">초콜릿 · 무료배송</p>
+            <h2 class="deal-name">부샤드 벨기에 카라멜&amp;씨솔트 밀크초콜릿 132g × 3개</h2>
+          </div>
+        </div>
+        <div class="deal-price-row">
+          <span class="price-label">일반판매가</span>
+          <strong class="deal-price">22,300원</strong>
+        </div>
+        <dl class="deal-specs">
+          <div><dt>단위가</dt><dd>10g당 563원</dd></div>
+          <div><dt>배송</dt><dd>무료배송(롯데택배)</dd></div>
+          <div><dt>리뷰</dt><dd>리뷰 3,747개</dd></div>
+        </dl>
+        <p class="deal-note">※ 와우 신규 가입 쿠폰 조건 해당 시 0원 (신규 가입 대상·계정별 조건 상이)</p>
+        <button type="button" class="deal-btn" data-deal-btn="deal3" disabled>파트너스 링크 연결 대기 중</button>
+      </li>
+
+    </ol>
+
+    <section class="notice" aria-label="확인해 주세요">
+      <h2>확인해 주세요</h2>
+      <ul>
+        <li>가격·할인율·리뷰 수·배송 조건은 2026-12-31 12:28 KST 쿠팡 앱에서 직접 확인한 값이며, 이후 변동될 수 있습니다.</li>
+        <li>와우 신규 가입 쿠폰가·소식받기 쿠폰은 모든 구매자에게 동일하게 적용되는 가격이 아니며, 신규 가입 여부·계정 상태·프로모션 기간에 따라 달라집니다.</li>
+        <li>표시된 가격은 일반판매가 기준이고, 실제 결제 금액은 쿠폰 적용 여부에 따라 달라질 수 있습니다.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-disclosure">이 게시물은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p class="footer-small">가격·쿠폰 조건은 확인 시점 기준이며 계정·시점에 따라 변동될 수 있습니다.</p>
+    <p class="footer-small"><a href="../">건설 실무 계산기로 돌아가기</a></p>
+  </footer>
+
+  <script>
+    /* 파트너스 링크 활성화: head 상단 window.DEAL_LINKS 에 link.coupang.com 링크가
+       들어오면 해당 상품 버튼(비활성)을 실제 링크(<a>)로 교체합니다. */
+    (function () {
+      var LINKS = window.DEAL_LINKS || {};
+      var LIVE_LABEL = '쿠팡에서 확인하기';
+      var PARTNER_RE = /^https:\/\/link\.coupang\.com\//;
+
+      Object.keys(LINKS).forEach(function (key) {
+        var url = String(LINKS[key] || '').trim();
+        if (!url) return;
+        var btn = document.querySelector('[data-deal-btn="' + key + '"]');
+        if (!PARTNER_RE.test(url)) {
+          console.warn('[deals] ' + key + ': link.coupang.com 파트너스 링크가 아니어서 버튼을 활성화하지 않았습니다.');
+          return;
+        }
+        if (!btn) return;
+        var a = document.createElement('a');
+        a.className = 'deal-btn deal-btn-live';
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'sponsored nofollow noopener noreferrer';
+        a.setAttribute('data-deal-btn', key);
+        a.textContent = LIVE_LABEL;
+        btn.replaceWith(a);
+      });
+    })();
+
+    /* 테마 토글 (메인 계산기와 동일 키 site-calc-theme-v1) */
+    (function () {
+      var btn = document.getElementById('themeToggle');
+      if (!btn) return;
+      function sync() {
+        var t = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        btn.textContent = t === 'dark' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var now = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        var next = now === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('site-calc-theme-v1', next); } catch (e) { /* ignore */ }
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
