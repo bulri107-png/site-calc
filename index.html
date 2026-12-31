@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>건설 실무 계산기 | 콘크리트 물량·철근 중량·평수·일할 급여 무료 계산</title>
+  <meta name="description" content="현장에서 바로 쓰는 무료 건설 계산기. 콘크리트 물량·할증·레미콘 대수, KS D 3504 철근 단위중량·중량, 평↔㎡ 변환과 개구부 공제, 일할 급여·연장·휴일 수당을 모바일에서 즉시 계산하고 복사하세요.">
+  <meta name="keywords" content="콘크리트 물량 계산기, 레미콘 대수 계산, 철근 중량 계산기, 철근 단위중량, D10 단위중량, 평수 계산기, 제곱미터 평 변환, 개구부 공제, 일할 급여 계산기, 일할 계산">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+
+  <!-- Open Graph / SNS 공유 (배포 도메인이 생기면 og:url, og:image를 추가하세요) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="건설 실무 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="건설 실무 계산기 | 콘크리트·철근·평수·일할 급여 무료 계산">
+  <meta property="og:description" content="콘크리트 물량·할증·레미콘 대수, 철근 단위중량·중량, 평↔㎡·개구부 공제, 일할 급여·연장·휴일 수당을 현장에서 바로 계산하고 복사하세요.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="건설 실무 계산기">
+  <meta name="twitter:description" content="콘크리트·철근·평수·일할 급여를 모바일에서 바로 계산하는 무료 건설 계산기">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5b942'/%3E%3Crect x='14' y='12' width='36' height='12' rx='3' fill='%231b1200'/%3E%3Cg fill='%231b1200'%3E%3Crect x='14' y='30' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='30' width='9' height='9' rx='2'/%3E%3Crect x='41' y='30' width='9' height='9' rx='2'/%3E%3Crect x='14' y='43' width='9' height='9' rx='2'/%3E%3Crect x='27.5' y='43' width='9' height='9' rx='2'/%3E%3Crect x='41' y='43' width='9' height='9' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+
+  <script>
+    /* 저장된 테마가 있으면 깜빡임 없이 먼저 적용 */
+    (function () {
+      try {
+        var t = localStorage.getItem('site-calc-theme-v1');
+        if (t !== 'light' && t !== 'dark') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "건설 실무 계산기",
+    "description": "콘크리트 물량·할증·레미콘 대수, KS D 3504 철근 단위중량·중량, 평↔㎡ 변환과 개구부 공제, 일할 급여·연장·휴일 수당을 계산하는 무료 웹 계산기.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (모바일·PC 웹 브라우저)",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "콘크리트 물량·할증률·레미콘 대수 계산",
+      "철근 단위중량(KS D 3504)·중량 계산",
+      "평 ↔ ㎡ 양방향 변환·개구부 공제·측면 마구리 길이",
+      "일할 급여·시급·연장·휴일 간이 계산"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "콘크리트 할증률은 몇 %를 적용하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일반적으로 철근콘크리트는 1%, 무근콘크리트는 2%의 할증률을 적용합니다. 이 계산기의 프리셋도 같은 기준이며, 발주처 내역서나 현장 시방에 별도 기준이 있으면 직접 입력해 변경하세요. 할증은 정미량에 더해 실제 발주·타설 물량을 산정합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "레미콘 1대에는 몇 ㎥가 실리나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일반 레미콘 믹서트럭 1대는 6㎥가 표준입니다. 현장에 따라 5~7㎥ 차량이 올 수 있으므로 1대당 적재량을 실제 차량 기준으로 바꿔 계산하세요. 필요 대수는 총 물량을 1대 적재량으로 나눈 뒤 올림하며, 마지막 차의 적재량과 남는 여유를 함께 보여 줍니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "철근 규격별 단위중량은 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "KS D 3504:2021 이형철근 공칭 단위중량은 D10 0.560, D13 0.995, D16 1.560, D19 2.250, D22 3.040, D25 3.980, D29 5.040, D32 6.230 kg/m입니다. 철근 중량은 단위중량 × 총 길이(본수 × 1본 길이)로 구하고, 이형철근 할증률은 보통 3%(원형철근 5%)를 더합니다. 실제 납품 철근은 허용오차 범위에서 공칭값과 조금 다를 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "1평은 몇 ㎡인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1평은 3.305785㎡(정확히 400/121㎡)입니다. 예를 들어 30평은 약 99.17㎡, 84㎡는 약 25.41평입니다. 이 계산기의 평 ↔ ㎡ 칸은 어느 쪽에 입력해도 반대쪽이 즉시 바뀝니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "개구부 공제와 측면 마구리 길이는 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "슬래브·벽체 전체 면적에서 DA(덕트), PS(배관 샤프트), 창호 등 개구부의 면적(가로 × 세로 × 수량)을 모두 빼면 순면적이 됩니다. 측면 마구리 길이는 각 개구부 둘레 2 × (가로 + 세로) × 수량을 모두 더한 값으로, 개구부 주변 거푸집·마감 산정에 참고할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "일할 급여는 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일할 급여 = 월급(또는 기본급) ÷ 해당 월 일수 × 근무일수입니다. 예를 들어 월급 300만 원, 31일인 달에 20일 근무하면 3,000,000 × 20 ÷ 31 = 1,935,484원(원 단위 반올림)입니다. 회사 규정에 따라 30일 기준 등 다른 방식을 쓰는 곳도 있으니 실제 지급 전 급여 담당자에게 확인하세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과가 실제 발주·정산 금액과 같나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 사이트의 계산기는 참고용입니다. 실제 물량·중량은 설계도서, 시방서, 표준품셈, 회사 급여 규정에 따라 달라질 수 있습니다. 세무·법률 확정 금액이 아니므로 중요한 발주나 정산 전에는 담당자와 확인하세요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🧮</span>
+        <span class="brand-text">
+          <strong>건설 실무 계산기</strong>
+          <small>현장에서 바로 쓰는 4가지 계산</small>
+        </span>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="라이트 모드로 전환">☀️</button>
+    </div>
+  </header>
+
+  <!-- ADSENSE_SLOT_TOP -->
+
+  <main id="main" class="wrap">
+
+    <!-- ============ 1. 콘크리트 물량·할증 ============ -->
+    <section class="panel" id="panel-concrete" role="tabpanel" aria-labelledby="tab-concrete" data-panel="concrete">
+      <div class="card">
+        <h2 class="card-title"><span class="step">1</span>치수 입력</h2>
+        <div class="seg" role="group" aria-label="입력 방식">
+          <button type="button" class="seg-btn is-active" data-mode="dims" aria-pressed="true">가로 × 세로 × 높이</button>
+          <button type="button" class="seg-btn" data-mode="area" aria-pressed="false">면적 × 두께</button>
+        </div>
+
+        <div class="grid-3" id="concDims">
+          <div class="field">
+            <label for="concL">가로 (m)</label>
+            <input id="concL" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="5">
+          </div>
+          <div class="field">
+            <label for="concW">세로 (m)</label>
+            <input id="concW" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="4">
+          </div>
+          <div class="field">
+            <label for="concH">높이 (m)</label>
+            <input id="concH" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="3">
+          </div>
+        </div>
+
+        <div class="grid-2" id="concAreaWrap" hidden>
+          <div class="field">
+            <label for="concArea">면적 (㎡)</label>
+            <input id="concArea" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="100">
+          </div>
+          <div class="field">
+            <label for="concThick">두께 (mm)</label>
+            <input id="concThick" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="150">
+          </div>
+        </div>
+        <p class="hint" id="concAreaHint" hidden>두께 150mm = 0.15m</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="step">2</span>할증률 · 레미콘 적재량</h2>
+        <div class="chips" role="group" aria-label="할증률 프리셋">
+          <button type="button" class="chip is-active" data-conc-waste="1">철근콘크리트 1%</button>
+          <button type="button" class="chip" data-conc-waste="2">무근 2%</button>
+        </div>
+        <div class="field field-inline">
+          <label for="concWaste">할증률 (%)</label>
+          <div class="input-unit">
+            <input id="concWaste" type="number" inputmode="decimal" step="0.1" min="0" value="1">
+            <span>%</span>
+          </div>
+        </div>
+        <hr class="card-sep">
+        <div class="field field-inline">
+          <label for="concTruck">레미콘 1대당 적재량 (㎥)</label>
+          <div class="input-unit">
+            <input id="concTruck" type="number" inputmode="decimal" step="0.1" min="0" value="6">
+            <span>㎥</span>
+          </div>
+        </div>
+        <p class="hint">기본 6㎥/대 · 실제 차량 적재량에 맞게 수정하세요.</p>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <p class="result-kicker">총 물량 (할증 포함)</p>
+        <p class="result-big"><span id="concTotal">60.60</span><span class="result-unit">㎥</span></p>
+        <dl class="kv">
+          <div><dt>정미량</dt><dd><span id="concNet">60.00</span> ㎥</dd></div>
+          <div><dt>할증량 (<span id="concWastePct">1</span>%)</dt><dd><span id="concWasteVol">0.60</span> ㎥</dd></div>
+          <div class="kv-em"><dt>레미콘 대수</dt><dd><span id="concTrucks">11</span>대</dd></div>
+          <div><dt>마지막 차 적재량</dt><dd><span id="concLast">0.60</span> ㎥</dd></div>
+          <div><dt>마지막 차 여유</dt><dd><span id="concSpare">5.40</span> ㎥</dd></div>
+        </dl>
+        <p class="calc-line" id="concLine">60.00㎥ ÷ 6㎥ = 10.00대 → 올림 11대</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyConcrete">📋 결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="saveConcrete">＋ 이력 저장</button>
+        </div>
+        <p class="note">할증률과 1대 적재량은 발주처·현장 기준에 따라 수정하세요. 할증량 = 정미량 × 할증률.</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. 철근 단위중량·중량 ============ -->
+    <section class="panel" id="panel-rebar" role="tabpanel" aria-labelledby="tab-rebar" data-panel="rebar" hidden>
+      <div class="card">
+        <h2 class="card-title"><span class="step">1</span>철근 규격 · 물량</h2>
+        <div class="field">
+          <label for="rebarSpec">규격 (KS D 3504 이형철근)</label>
+          <select id="rebarSpec"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="rebarCount">본수 (ea)</label>
+            <input id="rebarCount" type="number" inputmode="numeric" step="1" min="0" placeholder="0" value="20">
+          </div>
+          <div class="field">
+            <label for="rebarLength">1본 길이 (m)</label>
+            <input id="rebarLength" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="8">
+          </div>
+        </div>
+        <p class="hint">총 길이 = 본수 × 1본 길이 (이음·정착 길이를 포함해 입력하세요)</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="step">2</span>할증률</h2>
+        <div class="chips" role="group" aria-label="철근 할증률 프리셋">
+          <button type="button" class="chip is-active" data-rebar-waste="3">이형철근 3%</button>
+          <button type="button" class="chip" data-rebar-waste="5">원형철근 5%</button>
+          <button type="button" class="chip" data-rebar-waste="0">할증 없음 0%</button>
+        </div>
+        <div class="field field-inline">
+          <label for="rebarWaste">할증률 (%)</label>
+          <div class="input-unit">
+            <input id="rebarWaste" type="number" inputmode="decimal" step="0.1" min="0" value="3">
+            <span>%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <p class="result-kicker">총 중량 (할증 포함)</p>
+        <p class="result-big"><span id="rebarTotalKg">257.09</span><span class="result-unit">kg</span></p>
+        <p class="result-sub"><span id="rebarTotalTon">0.257</span> ton</p>
+        <dl class="kv">
+          <div><dt>규격 · 단위중량</dt><dd><span id="rebarSpecOut">D16</span> · <span id="rebarKgM">1.560</span> kg/m</dd></div>
+          <div><dt>산출 길이 (본수 × 길이)</dt><dd><span id="rebarBaseLen">160.00</span> m</dd></div>
+          <div><dt>할증 후 총 길이</dt><dd><span id="rebarWasteLen">164.80</span> m</dd></div>
+          <div><dt>순중량</dt><dd><span id="rebarNetKg">249.60</span> kg</dd></div>
+          <div><dt>할증량</dt><dd><span id="rebarWasteKg">7.49</span> kg</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyRebar">📋 결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="saveRebar">＋ 이력 저장</button>
+        </div>
+        <p class="note">단위중량은 KS D 3504:2021 공칭값입니다. 실제 납품 철근은 허용오차 범위에서 다를 수 있습니다.</p>
+      </div>
+
+      <details class="card details-card">
+        <summary>KS D 3504 이형철근 단위중량표 보기</summary>
+        <div class="table-scroll">
+          <table class="ref-table">
+            <thead>
+              <tr><th scope="col">호칭</th><th scope="col">단위중량 (kg/m)</th><th scope="col">1본 8m 중량 (kg)</th></tr>
+            </thead>
+            <tbody id="rebarTableBody"></tbody>
+          </table>
+        </div>
+        <p class="note">표준품셈 재료 할증률: 이형철근 3% · 원형철근 5% (설계도서·내역서 기준이 우선)</p>
+      </details>
+    </section>
+
+    <!-- ============ 3. 평 ↔ ㎡ & 개구부 공제 ============ -->
+    <section class="panel" id="panel-area" role="tabpanel" aria-labelledby="tab-area" data-panel="area" hidden>
+      <div class="card">
+        <h2 class="card-title"><span class="step">1</span>평 ↔ ㎡ 양방향 변환</h2>
+        <div class="conv-grid">
+          <div class="field">
+            <label for="pyeongIn">평</label>
+            <div class="input-unit">
+              <input id="pyeongIn" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="30">
+              <span>평</span>
+            </div>
+          </div>
+          <span class="conv-arrow" aria-hidden="true">⇄</span>
+          <div class="field">
+            <label for="m2In">제곱미터</label>
+            <div class="input-unit">
+              <input id="m2In" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="99.17">
+              <span>㎡</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">1평 = 3.305785㎡ (정확히 400/121㎡) · 한쪽에 입력하면 반대쪽이 바로 바뀝니다.</p>
+        <div class="actions actions-single">
+          <button type="button" class="btn btn-ghost" id="copyPyeong">📋 변환 결과 복사</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="step">2</span>개구부 공제</h2>
+        <div class="field">
+          <label for="totalArea">전체 면적 (㎡) — 슬래브·벽체</label>
+          <div class="input-unit">
+            <input id="totalArea" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="120">
+            <span>㎡</span>
+          </div>
+        </div>
+
+        <div class="opening-head">
+          <span>개구부 (DA · PS · 창호 등)</span>
+          <span class="opening-total" id="openingSum">0.00㎡</span>
+        </div>
+        <div id="openingList"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="addOpening">＋ 개구부 추가</button>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <p class="result-kicker">순면적 (개구부 공제 후)</p>
+        <p class="result-big"><span id="areaNet">114.99</span><span class="result-unit">㎡</span></p>
+        <p class="result-sub"><span id="areaNetPyeong">34.78</span>평</p>
+        <dl class="kv">
+          <div><dt>전체 면적</dt><dd><span id="areaTotal">120.00</span> ㎡</dd></div>
+          <div><dt>개구부 합계 (<span id="areaCount">3</span>개소)</dt><dd><span id="areaOpen">5.01</span> ㎡</dd></div>
+          <div class="kv-em"><dt>측면 마구리 길이 (둘레 합)</dt><dd><span id="areaPerim">16.00</span> m</dd></div>
+        </dl>
+        <p class="warning" id="areaWarn" hidden>⚠️ 개구부 면적이 전체 면적보다 큽니다. 입력값을 확인하세요.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyArea">📋 결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="saveArea">＋ 이력 저장</button>
+        </div>
+        <p class="note">개구부 면적 = 가로 × 세로 × 수량 · 둘레 = 2 × (가로 + 세로) × 수량의 합계입니다.</p>
+      </div>
+
+      <datalist id="openingNames">
+        <option value="DA"></option>
+        <option value="PS"></option>
+        <option value="창호"></option>
+        <option value="AD"></option>
+        <option value="기타"></option>
+      </datalist>
+    </section>
+
+    <!-- ============ 4. 일할 급여 · 연장·휴일 ============ -->
+    <section class="panel" id="panel-wage" role="tabpanel" aria-labelledby="tab-wage" data-panel="wage" hidden>
+      <div class="card">
+        <h2 class="card-title"><span class="step">1</span>일할 급여 계산</h2>
+        <div class="field">
+          <label for="wageMonthly">월급 또는 기본급 (원)</label>
+          <div class="input-unit">
+            <input id="wageMonthly" type="number" inputmode="numeric" step="10000" min="0" placeholder="0" value="3000000">
+            <span>원</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="wageDays">해당 월 일수 (일)</label>
+            <input id="wageDays" type="number" inputmode="numeric" step="1" min="1" max="31" placeholder="31" value="31">
+          </div>
+          <div class="field">
+            <label for="wageWorked">근무일수 (일)</label>
+            <input id="wageWorked" type="number" inputmode="numeric" step="1" min="0" max="31" placeholder="0" value="20">
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="해당 월 일수 선택">
+          <button type="button" class="chip" data-days="28">2월 28일</button>
+          <button type="button" class="chip" data-days="30">30일</button>
+          <button type="button" class="chip is-active" data-days="31">31일</button>
+        </div>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <p class="result-kicker">일할 지급액</p>
+        <p class="result-big"><span id="prorAmount">1,935,484</span><span class="result-unit">원</span></p>
+        <dl class="kv">
+          <div><dt>일급 (월급 ÷ 해당 월 일수)</dt><dd><span id="prorDaily">96,774</span> 원</dd></div>
+          <div><dt>계산식</dt><dd><span id="prorFormula">3,000,000 × 20 ÷ 31</span></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyPror">📋 결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="savePror">＋ 이력 저장</button>
+        </div>
+        <p class="note">일할 급여 = 월급 × 근무일수 ÷ 해당 월 일수 (원 단위 반올림). 회사 규정에 따라 30일 기준 등 다른 방식을 쓰기도 합니다.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span class="step">2</span>시급 · 연장 · 휴일 간이 계산</h2>
+        <div class="field">
+          <label for="hourRate">시급 (원)</label>
+          <div class="input-unit">
+            <input id="hourRate" type="number" inputmode="numeric" step="100" min="0" placeholder="0" value="12000">
+            <span>원</span>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="hourBase">기본 (h)</label>
+            <input id="hourBase" type="number" inputmode="decimal" step="any" min="0" placeholder="8" value="8">
+          </div>
+          <div class="field">
+            <label for="hourOT">연장 (h)</label>
+            <input id="hourOT" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="2">
+          </div>
+          <div class="field">
+            <label for="hourHoliday">휴일 (h)</label>
+            <input id="hourHoliday" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="4">
+          </div>
+        </div>
+        <p class="hint">연장·휴일 수당은 시급 × 1.5배로 계산합니다.</p>
+      </div>
+
+      <div class="card result" aria-live="polite">
+        <p class="result-kicker">합계 (세전 참고)</p>
+        <p class="result-big"><span id="hourTotal">204,000</span><span class="result-unit">원</span></p>
+        <dl class="kv">
+          <div><dt>기본급 (× <span id="hourBaseH">8</span>h)</dt><dd><span id="hourBasePay">96,000</span> 원</dd></div>
+          <div><dt>연장수당 (×1.5 · <span id="hourOTH">2</span>h)</dt><dd><span id="hourOTPay">36,000</span> 원</dd></div>
+          <div><dt>휴일수당 (×1.5 · <span id="hourHH">4</span>h)</dt><dd><span id="hourHolidayPay">72,000</span> 원</dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyHourly">📋 결과 복사</button>
+          <button type="button" class="btn btn-ghost" id="saveHourly">＋ 이력 저장</button>
+        </div>
+        <p class="note disclaimer">⚠️ 참고용 간이 계산입니다. 세금·4대보험 공제, 주휴수당, 휴일 8시간 초과 가산(2배) 등 실제 법정 수당은 반영하지 않았습니다. 실제 지급액은 회사 급여 담당자나 노무사에게 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- ============ 계산 이력 (localStorage) ============ -->
+    <section class="history card" aria-labelledby="historyTitle">
+      <div class="history-head">
+        <h2 id="historyTitle" class="section-title">🧾 최근 계산 이력</h2>
+        <button type="button" class="text-btn" id="clearHistory">전체 삭제</button>
+      </div>
+      <p class="history-empty" id="historyEmpty">아직 저장된 계산이 없습니다. ‘결과 복사’를 누르면 자동 저장되고, ‘이력 저장’으로도 남길 수 있습니다. (이 브라우저에만 저장됩니다)</p>
+      <ul class="history-list" id="historyList"></ul>
+    </section>
+
+    <!-- ============ FAQ (SEO) ============ -->
+    <section class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle" class="section-title">자주 묻는 질문</h2>
+
+      <details class="faq-item">
+        <summary>콘크리트 할증률은 몇 %를 적용하나요?</summary>
+        <div class="faq-body">
+          <p>일반적으로 <strong>철근콘크리트는 1%, 무근콘크리트는 2%</strong>의 할증률을 적용합니다. 이 계산기의 프리셋도 같은 기준이며, 발주처 내역서나 현장 시방에 별도 기준이 있으면 직접 입력해 변경하세요. 할증은 정미량에 더해 실제 발주·타설 물량을 산정합니다.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>레미콘 1대에는 몇 ㎥가 실리나요?</summary>
+        <div class="faq-body">
+          <p>일반 레미콘 믹서트럭 1대는 <strong>6㎥</strong>가 표준입니다. 현장에 따라 5~7㎥ 차량이 올 수 있으므로 ‘1대당 적재량’을 실제 차량 기준으로 바꿔 계산하세요. 필요 대수는 총 물량을 1대 적재량으로 나눈 뒤 <strong>올림</strong>하며, 마지막 차의 적재량과 남는 여유를 함께 보여 줍니다.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>철근 규격별 단위중량은 어떻게 되나요?</summary>
+        <div class="faq-body">
+          <p>KS D 3504:2021 이형철근 공칭 단위중량은 D10 0.560, D13 0.995, D16 1.560, D19 2.250, D22 3.040, D25 3.980, D29 5.040, D32 6.230 kg/m입니다. 철근 중량은 <strong>단위중량 × 총 길이(본수 × 1본 길이)</strong>로 구하고, 이형철근 할증률은 보통 <strong>3%</strong>(원형철근 5%)를 더합니다. 실제 납품 철근은 허용오차 범위에서 공칭값과 조금 다를 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>1평은 몇 ㎡인가요?</summary>
+        <div class="faq-body">
+          <p>1평은 <strong>3.305785㎡</strong>(정확히 400/121㎡)입니다. 예를 들어 30평은 약 99.17㎡, 84㎡는 약 25.41평입니다. 이 계산기의 ‘평 ↔ ㎡’ 칸은 어느 쪽에 입력해도 반대쪽이 즉시 바뀝니다.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>개구부 공제와 측면 마구리 길이는 어떻게 계산하나요?</summary>
+        <div class="faq-body">
+          <p>슬래브·벽체 전체 면적에서 DA(덕트), PS(배관 샤프트), 창호 등 개구부의 면적(<strong>가로 × 세로 × 수량</strong>)을 모두 빼면 순면적이 됩니다. 측면 마구리 길이는 각 개구부 둘레 <strong>2 × (가로 + 세로) × 수량</strong>을 모두 더한 값으로, 개구부 주변 거푸집·마감 산정에 참고할 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>일할 급여는 어떻게 계산하나요?</summary>
+        <div class="faq-body">
+          <p><strong>일할 급여 = 월급(또는 기본급) ÷ 해당 월 일수 × 근무일수</strong>입니다. 예를 들어 월급 300만 원, 31일인 달에 20일 근무하면 3,000,000 × 20 ÷ 31 = <strong>1,935,484원</strong>(원 단위 반올림)입니다. 회사 규정에 따라 30일 기준 등 다른 방식을 쓰는 곳도 있으니 실제 지급 전 급여 담당자에게 확인하세요.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>계산 결과가 실제 발주·정산 금액과 같나요?</summary>
+        <div class="faq-body">
+          <p>이 사이트의 계산기는 <strong>참고용</strong>입니다. 실제 물량·중량은 설계도서, 시방서, 표준품셈, 회사 급여 규정에 따라 달라질 수 있습니다. 세무·법률 확정 금액이 아니므로 중요한 발주나 정산 전에는 담당자와 확인하세요.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ADSENSE_SLOT_BOTTOM -->
+
+  <footer class="footer">
+    <p>건설 실무 계산기 · 모든 계산은 내 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+    <p class="footer-small">참고용 계산 도구입니다. 실제 시공·발주·정산은 설계도서와 현장 기준을 따르세요.</p>
+  </footer>
+
+  <!-- 모바일 한 손 조작을 위한 하단 탭 바 -->
+  <nav class="tabbar" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab is-active" role="tab" id="tab-concrete" aria-controls="panel-concrete" aria-selected="true" data-tab="concrete">
+      <span class="tab-ico" aria-hidden="true">🧱</span><span class="tab-label">콘크리트</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-rebar" aria-controls="panel-rebar" aria-selected="false" data-tab="rebar" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🔩</span><span class="tab-label">철근</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-area" aria-controls="panel-area" aria-selected="false" data-tab="area" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">📐</span><span class="tab-label">평·개구부</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="tab-wage" aria-controls="panel-wage" aria-selected="false" data-tab="wage" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">💰</span><span class="tab-label">일할·급여</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
