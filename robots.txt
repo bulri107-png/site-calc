@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bulri107-png.github.io/site-calc/sitemap.xml
