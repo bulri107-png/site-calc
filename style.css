@@ -686,6 +686,50 @@ a { color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
+/* ============ 현장 빠른 기준표 ============ */
+.ref-card .hint { margin: 4px 0 12px; }
+.ref-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.ref-table th,
+.ref-table td {
+  padding: 8px 6px;
+  text-align: right;
+  border-bottom: 1px dashed var(--line);
+  white-space: nowrap;
+}
+.ref-table th:first-child,
+.ref-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+.ref-table th {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.ref-table tbody tr:last-child td { border-bottom: 0; }
+.ref-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.ref-pills span {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.ref-pills strong { color: var(--text); }
+
 /* ============ FAQ ============ */
 .faq { margin-top: 26px; }
 .faq > .section-title { margin-bottom: 12px; }
